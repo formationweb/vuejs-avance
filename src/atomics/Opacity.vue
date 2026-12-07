@@ -1,12 +1,12 @@
 <template>
-    <input type="range" 
+    <input test-input type="range" 
         min="0" max="1" step="0.01" 
-        v-model="alpha" @input="emits('change', alpha)" />
-    <div :style="{ backgroundColor: color, opacity: alpha }"></div>
+        v-model="alpha" />
+    <div test-preview :style="{ backgroundColor: color, opacity: alpha }"></div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+import { ref, watchEffect } from 'vue';
 
 const props = defineProps<{
     color: string
@@ -18,6 +18,10 @@ const emits = defineEmits<{
 }>()
 
 const alpha = ref(props.opacity)
+
+watchEffect(() => {
+    emits('change', +alpha.value)
+})
 </script>
 
 <style scoped>
