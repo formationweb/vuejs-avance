@@ -3,6 +3,7 @@ import { USER_SERVICE_TOKEN } from './../../token';
 import { test, expect, describe, beforeEach, vi } from 'vitest'
 import { mount, VueWrapper } from '@vue/test-utils'
 import Users from '../Users.vue'
+import UserCard from '../UserCard.vue'
 
 // class UserServiceMock {
 //     async getAll(): Promise<User[]> {
@@ -48,7 +49,7 @@ describe('Tester Users', () => {
     })
 
     test('Liste users fonctionne', () => {
-       const elements = component.findAll('[test-user]')
+       const elements = component.findAllComponents(UserCard)
        //expect(elements.length).toBeGreaterThan(0)
        expect(elements.length).toBe(1)
        expect(elements[0].text()).toContain('ana')
