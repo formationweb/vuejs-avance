@@ -1,5 +1,5 @@
 <template>
-    <h1>{{ title }}</h1>
+    <Opacity color="black" :opacity="0.5" @change="console.log" />
     <div v-if="loading">
         Chargement
     </div>
@@ -15,6 +15,7 @@
 import { ref } from 'vue';
 import { useUserManage } from '../composables/useUserManage';
 import UserCard from './UserCard.vue';
+import Opacity from '../atomics/Opacity.vue';
 
 const title = ref('Mon App')
 const { getAllUsers, users, loading, error }  = useUserManage()
