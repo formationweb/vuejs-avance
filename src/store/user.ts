@@ -1,16 +1,28 @@
 import { defineStore } from "pinia";
 import type { User } from "../core/interfaces/user";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
 export const useUserStore = defineStore('user', () => {
      const users = ref<User[]>([])
+     const nameSearch = ref('')
+
+     const usersFiltered = computed(() => {
+      return users.value.filter(user => user.name.includes(nameSearch.value))
+     })
 
      function setUsers(value: User[]) {
-        users.value = value
+         users.value = value
+     }
+
+     function setNameSearch(value: string) {
+         nameSearch.value = value
      }
      
      return {
         users,
-        setUsers
+        usersFiltered,
+        nameSearch,
+        setUsers,
+        setNameSearch
      }
 })

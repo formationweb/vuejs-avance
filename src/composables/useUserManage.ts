@@ -7,7 +7,7 @@ import { storeToRefs } from "pinia"
 
 export function useUserManage() {
     const userStore = useUserStore()
-    const { users } = storeToRefs(userStore)
+    const { usersFiltered } = storeToRefs(userStore)
     const loading = ref(false)
     const error = ref<null | string>(null)
     const userService = inject<UserService>(USER_SERVICE_TOKEN)
@@ -27,7 +27,7 @@ export function useUserManage() {
     }
 
     return {
-        users,
+        users: usersFiltered,
         loading,
         error,
         getAllUsers

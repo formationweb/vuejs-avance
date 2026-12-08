@@ -6,11 +6,17 @@ import { AUTH_SERVICE_TOKEN, USER_SERVICE_TOKEN } from './token.ts'
 import { AuthService } from './core/services/auth.ts'
 import { createPinia } from 'pinia'
 import './interceptor.ts'
+import { piniaLogger } from './store/plugins/logger.ts'
 
 const app = createApp(App)
+const pinia = createPinia()
+
+pinia.use(piniaLogger({
+    max: 10
+}))
 
 app.use(router)
-app.use(createPinia())
+app.use(pinia)
 app.provide(USER_SERVICE_TOKEN, new UserService())
 app.provide(AUTH_SERVICE_TOKEN, new AuthService())
 
