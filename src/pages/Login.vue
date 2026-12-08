@@ -11,7 +11,11 @@
 </template>
 
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
 import { useAuth } from '../composables/useAuth';
+import { useAuthStore } from '../store/auth';
 
+const authStore = useAuthStore()
+const { token } = storeToRefs(authStore)
 const { form, login } = useAuth()
 </script>
