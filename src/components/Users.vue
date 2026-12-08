@@ -1,4 +1,5 @@
 <template>
+    
     <Opacity color="black" :opacity="0.5" @change="console.log" />
     <div v-if="loading">
         Chargement
