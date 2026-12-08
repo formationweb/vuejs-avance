@@ -5,6 +5,7 @@ import { USER_SERVICE_TOKEN } from '../../token';
 import { UserService } from '../../core/services/user';
 import { Ref } from 'vue';
 import { User } from '../../core/interfaces/user';
+import { createTestingPinia } from '@pinia/testing';
 
 describe('Tester useUserManage', () => {
     let mockService: {
@@ -32,7 +33,14 @@ describe('Tester useUserManage', () => {
             global: {
                 provide: {
                     [USER_SERVICE_TOKEN]: mockService
-                }
+                },
+                plugins: [
+                    createTestingPinia({
+                        createSpy: vi.fn,
+                        stubActions: false
+                    })
+                ]
+
             }
         })
 

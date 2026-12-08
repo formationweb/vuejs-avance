@@ -4,6 +4,7 @@ import { test, expect, describe, beforeEach, vi } from 'vitest'
 import { mount, VueWrapper } from '@vue/test-utils'
 import Users from '../Users.vue'
 import UserCard from '../UserCard.vue'
+import { createTestingPinia } from '@pinia/testing';
 
 // class UserServiceMock {
 //     async getAll(): Promise<User[]> {
@@ -44,7 +45,13 @@ describe('Tester Users', () => {
             },
             props: {
                 test: 'fizfiz'
-            }
+            },
+            plugins: [
+                createTestingPinia({
+                    createSpy: vi.fn,
+                    stubActions: false
+                })
+            ]
         })
     })
 
