@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Users from '../components/Users.vue'
-import Login from './Login.vue'
+import Login from '../pages/Login.vue'
 import { useAuthStore } from '../store/auth.ts'
 
 const router = createRouter({

@@ -2,6 +2,7 @@ import { test, expect, describe, beforeEach, vi } from 'vitest'
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils'
 import Login from '../Login.vue'
 import { AUTH_SERVICE_TOKEN } from '../../token.ts'
+import { createTestingPinia } from '@pinia/testing'
 
 describe('Tester Users', () => {
     let component: VueWrapper
@@ -20,7 +21,12 @@ describe('Tester Users', () => {
             global: {
                 provide: {
                     [AUTH_SERVICE_TOKEN]: mockService
-                }
+                },
+                plugins: [
+                    createTestingPinia({
+                        createSpy: vi.fn
+                    })
+                ]
             }
         })
     })
