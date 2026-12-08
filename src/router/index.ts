@@ -10,7 +10,8 @@ const router = createRouter({
     path: '/',
     component: Main,
     meta: {
-      requiredAuth: true
+      requiredAuth: true,
+      transitionType: 'fade'
     },
     children: [
       {
