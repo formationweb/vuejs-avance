@@ -7,12 +7,16 @@ import { AuthService } from './core/services/auth.ts'
 import { createPinia } from 'pinia'
 import './interceptor.ts'
 import { piniaLogger } from './store/plugins/logger.ts'
+import { piniaPersist } from './store/plugins/persist.ts'
 
 const app = createApp(App)
 const pinia = createPinia()
 
 pinia.use(piniaLogger({
     max: 10
+}))
+pinia.use(piniaPersist({
+    include: ['user']
 }))
 
 app.use(router)
