@@ -8,7 +8,18 @@
         <div v-if="error">
             {{ error }}
         </div>
-        <UserCard v-for="user in users" :user="user" />
+        <UserCard v-for="user in users" :user="user">
+           <template #myHeader>
+                 <header>
+                    Entête
+                </header>
+           </template>
+           <template #myFooter="{ active, user }">
+                 <footer>
+                    L'utilisateur {{ user.name }} est {{ active }}
+                 </footer>
+           </template>
+        </UserCard>
     </div>
 </template>
 
