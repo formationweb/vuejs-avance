@@ -1,10 +1,13 @@
 <template>
     <h1>Articles</h1>
+    <div v-once>
+        {{ content }}
+    </div>
     <GoogleMap />
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 import ErrorComponent from '../components/ErrorComponent.vue';
 
 const GoogleMap = defineAsyncComponent({
@@ -20,4 +23,6 @@ const GoogleMap = defineAsyncComponent({
         }
     }
 })
+
+const content = ref('')
 </script>

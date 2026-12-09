@@ -9,7 +9,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(item, index) of items" :key="item.id">
+                <tr v-for="(item, index) of items" :key="item.id" v-memo="[ item.name, item.email ]">
                     <td v-for="column in columns" :key="column.key">
                         <slot :name="column.key" :item :index>
                             {{ item[column.key] }}
@@ -38,7 +38,8 @@ type Column = { key: string, label: string }
 
 defineProps<{
     columns: Column[]
-    items: T[]
+    items: T[],
+    selectedId?: number
 }>()
 
 type SlotProps = {
