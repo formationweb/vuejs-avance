@@ -11,11 +11,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, type Ref } from 'vue';
 import type { User } from '../core/interfaces/user';
 
 defineProps<{
     user: User
+}>()
+
+const slots = defineSlots<{
+    myFooter: (props: { active: boolean, user: User }) => void
+    myHeader: () => void
 }>()
 
 const isActive = ref(false)

@@ -9,11 +9,7 @@
             {{ error }}
         </div>
         <UserCard v-for="user in users" :user="user">
-           <template #myHeader>
-                 <header>
-                    Entête
-                </header>
-           </template>
+           
            <template #myFooter="{ active, user }">
                  <footer>
                     L'utilisateur {{ user.name }} est {{ active }}
