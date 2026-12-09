@@ -1,5 +1,7 @@
 <template>
-    <FormRenderer :schema="loginFormSchema" />
+    <FormRenderer :schema="loginFormSchema" @submitSuccess="login">
+         <button>Se connecter</button>
+    </FormRenderer>
     <!-- <form @submit.prevent="login">
         <label>Email</label>
         <input type="text" v-model="form.email" test-input-email>
@@ -25,5 +27,5 @@ const loginFormSchema = {
 
 const authStore = useAuthStore()
 const { token } = storeToRefs(authStore)
-const { form, login } = useAuth()
+const { login } = useAuth()
 </script>

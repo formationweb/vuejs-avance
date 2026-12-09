@@ -1,9 +1,14 @@
 <template>
-    <form @submit.prevent="submit">
+    <form @submit.prevent="handleSubmit">
         <div v-for="field in schema.fields" :key="field.name">
             <component :is="fieldRegistry[field.type]" v-bind="field" v-model="form[field.name]" />
+            <div v-show="errors[field.name]">
+                {{ errors[field.name] }}
+            </div>
         </div>
-        <button>Soumettre</button>
+        <slot>
+            <button>Soumettre</button>
+        </slot>
     </form>
 </template>
 
@@ -11,18 +16,21 @@
 import { reactive, ref } from 'vue';
 import Text from './fields/Text.vue';
 import { fieldRegistry } from './fields/registry.ts';
+import { useSchemaForm, type FieldSchema, type Schema } from './useSchemaForm.ts';
 
 const props = defineProps<{
-    schema: any
+    schema: Schema<readonly FieldSchema[]>
 }>()
 
+const emits = defineEmits<{
+    submitSuccess: [any]
+}>()
 
-const form = reactive<any>({
-    email: '',
-    password: ''
-})
+const { form, submit, errors } = useSchemaForm(props.schema)
 
-function submit() {
-    console.log({ ...form })
+const handleSubmit = () => {
+    submit((values: any) => {
+        emits('submitSuccess', values)
+    })
 }
 </script>
