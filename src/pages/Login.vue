@@ -1,5 +1,6 @@
 <template>
-    <form @submit.prevent="login">
+    <FormRenderer />
+    <!-- <form @submit.prevent="login">
         <label>Email</label>
         <input type="text" v-model="form.email" test-input-email>
 
@@ -7,7 +8,7 @@
         <input type="password" v-model="form.password" test-input-password>
 
         <button>Se connecter</button>
-    </form>
+    </form> -->
 </template>
 
 <script setup lang="ts">
