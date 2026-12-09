@@ -1,5 +1,6 @@
 <template>
     <h1>Articles</h1>
+    <img v-lazy="'https://picsum.photos/id/237/200/200'" />
     <div v-once>
         {{ content }}
     </div>

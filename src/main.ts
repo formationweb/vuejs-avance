@@ -9,6 +9,7 @@ import './interceptor.ts'
 import { piniaLogger } from './store/plugins/logger.ts'
 import { piniaPersist } from './store/plugins/persist.ts'
 import { FormSchemaPlugin } from './plugins/index.ts'
+import { lazyDirective } from './directives/lazy.ts'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -25,5 +26,6 @@ app.use(pinia)
 app.use(FormSchemaPlugin)
 app.provide(USER_SERVICE_TOKEN, new UserService())
 app.provide(AUTH_SERVICE_TOKEN, new AuthService())
+app.directive('lazy', lazyDirective)
 
 app.mount('#app')
