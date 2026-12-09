@@ -1,5 +1,5 @@
 <template>
-    <FormRenderer />
+    <FormRenderer :schema="loginFormSchema" />
     <!-- <form @submit.prevent="login">
         <label>Email</label>
         <input type="text" v-model="form.email" test-input-email>
@@ -15,6 +15,13 @@
 import { storeToRefs } from 'pinia';
 import { useAuth } from '../composables/useAuth';
 import { useAuthStore } from '../store/auth';
+
+const loginFormSchema = {
+    fields: [
+        { name: "email", type: "text", label: "Adresse email", placeholder: "...", rules: "required|email" },
+        { name: "password", type: "password", label: "Mot de passe", placeholder: "...", rules: "required|min:2" }
+    ]
+}
 
 const authStore = useAuthStore()
 const { token } = storeToRefs(authStore)

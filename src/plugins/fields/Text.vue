@@ -9,5 +9,6 @@ const model = defineModel<string | null>()
 defineProps<{
     label: string
     placeholder: string
+    name: string
 }>()
 </script>
