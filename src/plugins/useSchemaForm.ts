@@ -1,4 +1,5 @@
 import { reactive, ref } from "vue";
+import { myCustomValidator } from "./validators";
 
 export type RuleString = string
 
@@ -45,7 +46,7 @@ export function useSchemaForm<const F extends readonly FieldSchema[]>(
                 errors[name] = 'Champs requis'
                 valid.value = false
             }
-            else if (rules.includes('email') && !value?.includes('@')) {
+            else if (rules.includes('email') && myCustomValidator(value)) {
                 errors[name] = 'Email invalide'
                 valid.value = false
             }
